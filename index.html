@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knitting Row Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-buttons">
+        <button class="reset-btn" id="resetBtn">Reset Pattern</button>
+        <button class="new-pattern-btn" id="newPatternBtn">New Pattern</button>
+        <button class="load-pattern-btn" id="loadPatternBtn">Load Pattern</button>
+        <button class="edit-pattern-btn" id="editPatternBtn">Edit Pattern</button>
+    </div>
+    <div class="container">
+        <h1>Knitting Row Counter</h1>
+        <div class="pattern-info" id="patternInfo">
+            <h2 id="patternName">No Pattern Loaded</h2>
+            <p id="patternDescription"></p>
+        </div>
+        <div class="counter-label">Rows Complete</div>
+        <div class="counter-box">
+            <button class="btn btn-minus" id="decrementBtn" aria-label="Decrement">−</button>
+            <div class="number-display" id="counter">0</div>
+            <button class="btn" id="incrementBtn" aria-label="Increment">+</button>
+        </div>
+        <div class="last-row-warning" id="lastRowWarning" style="display: none;">
+            Last Row of this Color!
+        </div>
+        <div class="first-row-notice" id="firstRowNotice" style="display: none;">
+            Starting a new color!
+        </div>
+        <div class="completion-message" id="completionMessage" style="display: none;">
+            <span class="rainbow-text">Congratulations! Project complete!</span>
+        </div>
+        <div class="total-rows-counter" id="totalRowsCounter" style="display: none;">
+            <!-- Total rows counter will be displayed here -->
+        </div>
+        <div class="pattern-queue" id="patternQueue">
+            <!-- Pattern queue items will be displayed here -->
+        </div>
+    </div>
+
+    <!-- Pattern Modal -->
+    <div class="modal" id="patternModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Pattern</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pattern-metadata">
+                    <div class="pattern-field">
+                        <label>Pattern Name</label>
+                        <input type="text" id="patternNameInput" placeholder="Enter pattern name">
+                    </div>
+                    <div class="pattern-field">
+                        <label>Description</label>
+                        <input type="text" id="patternDescriptionInput" placeholder="Enter pattern description">
+                    </div>
+                </div>
+                <button class="add-section-btn" id="addSectionBtn" title="Add new section">
+                    <span>+</span> Add Section
+                </button>
+                <div class="pattern-list" id="patternList">
+                    <!-- Pattern sections will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Pattern Modal -->
+    <div class="modal" id="loadPatternModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Load Pattern</h2>
+                <button class="modal-close" id="closeLoadModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="patterns-list" id="patternsList">
+                    <!-- Saved patterns will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
